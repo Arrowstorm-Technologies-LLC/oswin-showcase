@@ -1,0 +1,40 @@
+# Approvals
+
+The central safety idea: **an assistant that can act should not be able to approve its own actions.** In OSWIN a
+meaningful action ends in a human, physical gesture on a device the human holds.
+
+## Layers
+
+1. **Reading is free, changing is gated.** Read-only lookups run immediately. Before a change, OSWIN states what it
+   understood and what it plans, then asks. A yes switches the task into a runs-to-completion mode for that task only.
+2. **Hard rules first, a small judge second.** A go-ahead is recognized by fixed rules. Where the rules cannot tell,
+   a separate small model with no tools reads only the question and the reply and rules on it; an error or timeout
+   approves nothing.
+3. **Per-step gate for risky actions.** Even inside an approved task, a single risky step is held and asked about on
+   its own.
+4. **Fingerprint for the consequential.** Anything with real blast radius (a privileged step, a signed deploy) needs a
+   signature from a hardware-backed key after a biometric, on the phone or the watch.
+
+## The approval queue
+
+Fingerprint requests that are not part of a live exchange wait in one persistent queue:
+
+- The phone shows a panel with each item readable in full; each has its own Approve and Decline.
+- **Approve all** takes one fingerprint and signs one line per item shown. Only items the owner has opened and read to
+  the end are eligible, and an item that joined after the owner opened the confirmation is not in the signed bytes.
+- Nothing in the queue expires, and it survives restarts of every component. The caller waits without a timeout, or,
+  for a background agent, hands off a follow-on brief and finishes; the follow-on runs only after approval.
+
+## Properties worth noting
+
+- **Exact content.** The phone recomputes every hash and size from the bytes it displays and signs only what it
+  computed, not what the server claims.
+- **Independent verification.** The privileged runner and the deploy targets verify signatures themselves against
+  pinned keys. The server only carries bytes.
+- **Replay protection.** An item is burned on first approval, persisted before the check so a crash cannot resurrect
+  it; a deploy can only move a host forward.
+- **Domain separation.** Batch signatures carry their own tag that no single-item verifier accepts.
+- **No approval without a fresh biometric.** Not from the app, not from a notification, not from a stale session.
+
+Short-lived "step-ups" (a held step's yes, enrolling a watch) stay live-only on purpose: each confirms something the
+owner is doing at that moment on that device.
