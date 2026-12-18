@@ -1,0 +1,13 @@
+flowchart TB
+  T5["<b>Tier 5 · Principal</b><br/>heaviest builds; strongest model enforced"]
+  T4["<b>Tier 4 · Staff Engineer</b><br/>heavy or delicate builds"]
+  T3["<b>Tier 3 · Security · Red Team · Data Engineer</b><br/>reviews, authorized offensive scope, hard data work"]
+  T2["<b>Tier 2 · Researcher · Designer</b><br/>deep multi-agent research · art, 3D, renders"]
+  T1["<b>Tier 1 · Analyst · Engineer</b><br/>single-pass research · ordinary fixes"]
+  T0["<b>Tier 0 · Runner</b><br/>menial chores on the cheapest model"]
+  H["<b>Health lane</b><br/>its own data path, outside the ladder"]
+  T5 -->|"may spawn helpers strictly below"| T4 --> T3 --> T2 --> T1 --> T0
+  classDef top fill:#161F33,stroke:#5B8CFF,color:#E8EAED
+  classDef lane fill:#111419,stroke:#8E96A3,color:#C9CED6,stroke-dasharray: 4 3
+  class T5 top
+  class H lane

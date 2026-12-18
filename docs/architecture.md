@@ -3,27 +3,13 @@
 This page shows how OSWIN is put together and, more to the point, why. It is a map of the thinking, not a blueprint:
 no file names, endpoints or policy details.
 
-![Architecture overview](../media/architecture.png)
+![Architecture overview](../media/diagrams/architecture.png)
 
 <details><summary>Diagram source (Mermaid)</summary>
 
-```mermaid
-flowchart TB
-  DEV["<b>Devices</b><br/>desk terminal · phone app · watch app"]
-  VOICE["<b>Voice side</b> (always on, restartable)<br/>wake word and voice gate · on-device speech to text and text to speech<br/>fast talker: one short line in about a second"]
-  BRAIN["<b>Brain</b> (long-lived, owns the conversation)<br/>Claude as the reasoning layer · approval gate · live job ledger"]
-  Q["<b>Approval queue</b><br/>fingerprint on phone or watch<br/>signs the exact bytes that will run"]
-  AG["<b>Ranked background agents</b><br/>cost and risk classes · helpers sit below their parent<br/>code changes only in isolated worktrees"]
-  TOOLS["<b>Capabilities</b><br/>fetch ladder (read-only web) · forge (build, check, install, roll back)<br/>local GPU models"]
-  DEV <-->|"speech and state"| VOICE
-  VOICE <-->|"text and replies"| BRAIN
-  BRAIN -->|"risky step"| Q
-  Q -->|"signed approval"| BRAIN
-  BRAIN -->|"delegates"| AG
-  AG --> TOOLS
-  AG -.->|"progress and reports"| BRAIN
-  BRAIN -.->|"one state stream drives every surface"| DEV
-```
+The diagrams are kept as Mermaid source in [`docs/diagrams/`](diagrams) and rendered in the neutral palette
+(`mermaid-neutral.json`): [architecture](diagrams/architecture.mmd), [approval chain](diagrams/approval-chain.mmd),
+[agent ranks](diagrams/agent-fleet.mmd), [theming pipeline](diagrams/theming-pipeline.mmd).
 </details>
 
 ## The decisions that shape it
@@ -42,24 +28,43 @@ while the heavy model works. It is fenced hard: it cannot plan, promise, use too
 are checked by fixed rules before they are spoken. Real work goes to background agents so the conversation stays free.
 
 **4. Agents have ranks, and ranks are a safety and cost model.** Each rank maps to a model class and a risk class
-(from cheap single-pass researchers up to a heavy, Opus-enforced builder). A helper may only be ranked strictly below
-its parent, nesting depth and count are capped, and routing is audited. This keeps cost predictable and keeps a
-delicate job from silently running on a weaker model.
+(from cheap single-pass analysts up to a heavy builder pinned to the strongest model). A helper may only be ranked
+strictly below its parent, nesting depth and count are capped, and routing is audited. This keeps cost predictable
+and keeps a delicate job from silently running on a weaker model. See [Agents](features/agents.md).
 
 **5. Approval is a cryptographic act, not a chat reply.** Reading is free; changing anything needs a go-ahead. For
-anything consequential (a root-level step, a signed deploy) the go-ahead is a fingerprint on the phone or watch,
-signing the exact bytes that will run. Requests wait in a persistent queue with no expiry, and a batch approval signs
-one line per item shown. Verifiers on the receiving side check the signature independently of the server that
-carried it.
+anything consequential (a root-level step, a signed deploy, a secret, a new device) the go-ahead is a fingerprint on
+the phone or watch, signing the exact bytes that will run. Requests wait in a persistent queue with no expiry, a batch
+approval signs one line per item shown, and an agent that needs one hands off a follow-on brief instead of waiting.
+Verifiers on the receiving side check the signature independently of the server that carried it. See
+[Approvals](features/approvals.md).
 
-**6. Everything outward-facing is read-only and honest about failure.** Web pages are read through a ladder that
+**6. Long work is a service, not a session.** Background jobs run as their own service units on the server with
+resume files, milestones and parent links, so a job survives the conversation ending, the brain restarting or a usage
+limit, and resumes where it stopped.
+
+**7. Know the state without asking a model.** A zero-token world-state snapshot, a fixed-rule watcher, a doctor and a
+scheduler keep the system aware of itself; Claude is called for judgment, not for bookkeeping. See
+[Operations](features/operations.md).
+
+**8. Everything outward-facing is read-only and honest about failure.** Web pages are read through a ladder that
 climbs from official APIs to progressively heavier fetch techniques and stops at the first real content; it never
-pushes past a login or paywall and reports *why* a page was unreachable.
+pushes past a login or paywall and reports *why* a page was unreachable. See [Pipelines](features/pipelines.md).
 
-**7. Code changes happen in isolation.** Agents write in their own git worktrees and open pull requests; the live
+**9. Code changes happen in isolation.** Agents write in their own git worktrees and open pull requests; the live
 system is never edited in place. Tests run before anything merges, and the result is posted on the commit as a CI
-check.
+check. See [Rigor](features/rigor.md).
 
-**8. The same state, drawn on every surface.** One server-side state stream drives the desk overlay, the phone avatar
-and the watch. A shared token set (colors, rank letters and names) keeps them consistent, and a re-theme is a data
-change, not a rewrite.
+**10. The same state, drawn on every surface, in any theme.** One server-side state stream drives the desk overlay,
+the CLI, the phone and the watch. A shared token set and a rank table with stable role ids keep them consistent, and a
+re-theme is a data change, not a rewrite: this showcase is drawn in the neutral pack, and the personal pack is one
+switch away. See [Theming](features/theming.md).
+
+## Where things run
+
+| Machine | What runs there |
+|---|---|
+| **Server** (a home server with a GPU) | the brain, the voice stack, background agents, the scheduler and operations, the forge, hosting (VPN exit, game host) |
+| **Desk** (a desktop PC) | a thin audio terminal: microphone, speakers, the overlay, a Stream Deck; games and mod installs |
+| **Phone and watch** | native apps, each with its own private-network identity and hardware-backed key |
+| **Cloud** | Claude (reasoning and agents), optionally a second provider's read-only lanes, and a scheduled routine for batch research |

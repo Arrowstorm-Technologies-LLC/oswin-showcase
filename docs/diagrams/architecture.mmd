@@ -1,0 +1,20 @@
+flowchart TB
+  THEME["<b>Theme pack</b><br/>palette, type, avatar, rank names, persona: one switch"]
+  DEV["<b>Surfaces</b><br/>desk terminal and overlay · phone app · watch app · CLI cockpit<br/>one state stream drives every surface"]
+  VOICE["<b>Voice side</b> (always on, restartable)<br/>wake word and voice gate · on-device speech to text and text to speech<br/>fast talker: one short line in about a second"]
+  BRAIN["<b>Brain</b> (long-lived, owns the conversation)<br/>Claude as the reasoning layer · approval gate · live job ledger · usage guards"]
+  OPS["<b>Zero-token operations</b><br/>scheduler · world state · rule watcher<br/>doctor · weekly self-audit"]
+  Q["<b>Approval queue</b><br/>fingerprint on phone or watch<br/>signs the exact bytes that will run"]
+  AG["<b>Ranked background agents</b><br/>cost and risk per rank · helpers below their parent<br/>isolated worktrees · Codex and batch lanes"]
+  TOOLS["<b>Capabilities</b><br/>fetch ladder (read-only web) · forge (build, check, install, roll back)<br/>domain pipelines · local GPU models"]
+  THEME -.-> DEV
+  DEV <-->|"speech, taps and state"| VOICE
+  VOICE <-->|"text and replies"| BRAIN
+  OPS -.->|"facts, no model tokens"| BRAIN
+  BRAIN <-->|"risky step / signed approval"| Q
+  BRAIN <-->|"delegates / progress and reports"| AG
+  AG --> TOOLS
+  classDef accent fill:#161F33,stroke:#5B8CFF,color:#E8EAED
+  classDef dim fill:#111419,stroke:#4A515C,color:#C9CED6
+  class BRAIN,Q accent
+  class THEME,OPS dim

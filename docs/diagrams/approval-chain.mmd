@@ -1,0 +1,17 @@
+flowchart TB
+  R["Request"] --> K{"Read only?"}
+  K -->|yes| RUN1["Runs at once"]
+  K -->|no| P["Plan stated back:<br/>what was understood, what will change"]
+  P --> Y{"Go-ahead?<br/>fixed rules, then a<br/>no-tools judge"}
+  Y -->|no or unclear| STOP["Nothing runs"]
+  Y -->|yes| T["Task runs to completion"]
+  T --> S{"Risky step?"}
+  S -->|ordinary| T
+  S -->|"privileged, deploy,<br/>secret, new device"| QU["Approval queue<br/>persistent, no expiry"]
+  QU --> F["Phone or watch:<br/>full content shown,<br/>hashes recomputed,<br/>biometric, hardware key signs"]
+  F --> V["Receiving side verifies<br/>against pinned keys,<br/>burns the item, runs"]
+  V --> FO["Follow-on job resumes<br/>with the outcome"]
+  classDef accent fill:#161F33,stroke:#5B8CFF,color:#E8EAED
+  classDef warn fill:#2B2414,stroke:#F2B544,color:#E8EAED
+  class F,V accent
+  class QU warn

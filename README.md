@@ -1,53 +1,78 @@
 # OSWIN
 
-**A wake-word voice agent with Claude as its reasoning layer, a server brain, a desk terminal, a phone app, a watch
-app, and a fleet of ranked background agents, all gated by a fingerprint approval queue.**
+**A voice-run control plane for a team of AI agents.** You speak or tap from a desk, a phone or a watch; OSWIN plans
+the work, dispatches ranked Claude agents onto a private home server, tracks every job and its cost, and reports
+back, while a hardware-backed fingerprint approval chain guarantees the assistant can never approve its own actions.
 
 > This is a **private portfolio showcase**: documentation and media only. It contains no source code, and the system
 > is not published or reproducible from this repository. It describes a system I designed and direct end to end, built
 > with Claude Code agents as the implementation workforce (the ranked-agent machinery below is how that work is run).
 
-![Phone and engram](media/phone-jobs.png)
+![Phone, watch and desk view in the neutral theme](media/neutral/hero.png)
 
 ## What OSWIN is
 
-You say its name and talk. OSWIN answers in a character voice, and when the request is real work (research, builds,
-edits, tests) it delegates to background Claude agents while the conversation stays free. Most of what surrounds
-Claude runs locally: wake-word detection, speech recognition, the voice, turn-taking and small classifiers. Only the
-text of a request goes to Claude.
+You say its name and talk. OSWIN answers in about a second, and when the request is real work (research, builds,
+edits, tests, system administration) it delegates to background agents while the conversation stays free. Most of
+what surrounds Claude runs locally: wake-word detection, speech recognition, the voice, turn-taking and small
+classifiers. Only the text of a request goes to Claude.
+
+Voice is the front door, not the product. The product is the control plane behind it: agents that do real work under
+provable human control, at a measured cost, reachable from any device.
 
 | Piece | What it is |
 |---|---|
-| **Voice side** | Always-on microphone gate, two-stage wake word, on-device speech to text and text to speech, a fast "talker" that reacts in about a second. [Details](docs/features/voice.md) |
-| **Brain** | A long-lived Claude session that owns the conversation, the approval gate and a live ledger of jobs. Separate from the voice side so restarts never lose work. |
-| **Desk terminal** | The room's audio endpoint and an on-screen overlay and dashboard. |
-| **Phone app** | Native Android (Kotlin, Compose): push-to-talk, 3D/hologram avatar, jobs and usage views, biometric approvals, keyboard, guest onboarding. [Details](docs/features/phone.md) |
-| **Watch app** | Wear OS: assistant, tiles and face, wrist approvals, its own secure link. [Details](docs/features/watch.md) |
-| **Approval queue** | Fingerprint-signed approvals for anything consequential, with batch approval and no-expiry queueing. [Details](docs/features/approvals.md) |
-| **Ranked agents** | Background agents with ranks that encode cost and risk, a ceiling rule for helpers, and isolated worktrees. |
-| **Fetch ladder** | A read-only web reader that climbs from official APIs to heavier techniques and says why a page was unreachable. |
-| **Forge** | A server-side pipeline that designs, builds, checks, installs and rolls back game mods across machines. |
-| **Avatar** | One character, drawn natively on desk, phone and watch from shared tokens. [Details](docs/features/avatar.md) |
+| **Approval chain** | Fingerprint-signed approvals over the exact bytes that will run: privileged scripts, deploys, secrets, new devices; a no-expiry queue with Approve all; follow-on jobs after approval. [Details](docs/features/approvals.md) |
+| **Ranked agents** | Background agents whose rank encodes cost and risk, a strict helper ceiling, detached server jobs, worktree-only code changes, resume files, a second provider's read-only lanes. [Details](docs/features/agents.md) |
+| **Voice and conversation** | Always-on mic gate, two-stage wake word, on-device speech to text and text to speech, a fast "talker" that reacts in about a second, talk-then-act, held reports, phone pad voice. [Details](docs/features/voice.md) |
+| **Brain** | A long-lived Claude session that owns the conversation, the approval gate and a live ledger of jobs; separate from the voice side so restarts never lose work. [Architecture](docs/architecture.md) |
+| **Phone app** | Native Android (Kotlin, Compose): push-to-talk, the avatar, dashboard, jobs, usage, schedule, biometric approvals, secrets panel, widget, guests; light and dark. [Details](docs/features/phone.md) |
+| **Watch app** | Wear OS: the fleet at a glance, a watch face that is a dashboard, tiles, wrist approvals, its own private-network node. [Details](docs/features/watch.md) |
+| **Keyboard** | An input method with server-side dictation and translation, including translated chat notifications. [Details](docs/features/keyboard.md) |
+| **Cockpit** | A terminal dashboard and about 75 CLI verbs used by people and agents alike. [Details](docs/features/cockpit.md) |
+| **Operations** | Usage ledger and guard marks, scheduler, zero-token world state, a rule watcher, doctor, self-learning, weekly self-audit. [Details](docs/features/operations.md) |
+| **Pipelines** | A read-only web fetch ladder, a modding forge, a news digest, a job-search pipeline, a compendium keeper, an opt-in sleep pipeline. [Details](docs/features/pipelines.md) |
+| **Network** | Every device on a private mesh network; guest tenancy with QR onboarding; VPN exit node; game host; a field stick. [Details](docs/features/network.md) |
+| **Avatar** | One character, drawn natively on desk, phone, watch and terminal from shared tokens. [Details](docs/features/avatar.md) |
+| **Theming** | The whole look, persona and rank names are a theme pack; this showcase is drawn in the neutral pack, and the personal pack is one switch away. [Details](docs/features/theming.md) |
 
 See the [architecture overview](docs/architecture.md) for how the pieces fit and why.
 
-![Architecture](media/architecture.png)
+![Architecture](media/diagrams/architecture.png)
 
 ## Screens
 
-Captured from Android and Wear OS **emulators** with demo data (debug builds expose scripted states).
+Captured from Android and Wear OS **emulators** with demo data (debug builds expose scripted states); the desk
+overlay and the CLI are rendered headlessly from the server's own code with fixture data.
 
-| Phone, idle | Phone, jobs running | Desk view |
-|---|---|---|
-| ![](media/phone-main.png) | ![](media/phone-jobs.png) | ![](media/phone-desk-view.png) |
+| Phone dashboard | Jobs | Terminal | Desk view |
+|---|---|---|---|
+| ![](media/neutral/phone-dashboard.png) | ![](media/neutral/phone-dashboard-jobs.png) | ![](media/neutral/phone-terminal.png) | ![](media/neutral/phone-avatar-jobs.png) |
 
-![Watch: idle, jobs, speaking, approval](media/watch-main.png)
+| Watch | Watch face | Jobs tile | Wrist approval |
+|---|---|---|---|
+| ![](media/neutral/watch-main-jobs.png) | ![](media/neutral/watch-face.png) | ![](media/neutral/watch-tile-jobs.png) | ![](media/neutral/watch-approval-open.png) |
 
-The avatar shown in its states (idle, listening, working, speaking, waiting) and with a full set of agent rank
-glyphs:
+The avatar, "the Field", in its states (idle, listening, thinking, speaking) with eight jobs in orbit, and the same
+character on the desk overlay:
 
-![Engram states](media/engram-states.png)
-![Rank glyphs](media/rank-glyphs.png)
+![Phone avatar states](media/neutral/phone-states.png)
+![Desk overlay](media/neutral/desk-overlay.png)
+
+The CLI cockpit:
+
+![CLI cockpit](media/neutral/cli-split.png)
+
+## Two looks, one system
+
+Everything above is the **neutral (Graphite)** theme. OSWIN is used day to day under a personal theme with a
+completely different palette, avatar, rank names and persona, and the [Theming](docs/features/theming.md) page shows
+the same screens side by side, along with how it works: theme packs, a rank table with stable role ids tested
+byte-for-byte across both repositories, and a re-theme pipeline that treats a new look as data.
+
+| Neutral | Personal theme |
+|---|---|
+| ![](media/neutral/phone-avatar-jobs.png) | ![](media/necron/phone-avatar-jobs.png) |
 
 ## Live voice demo
 
@@ -66,53 +91,69 @@ line before it is spoken. The speed comes from a model that is not trusted with 
 ambiguous. So approvals are layered: free reads, a rule-based yes with a small no-tools judge as a tiebreaker, a
 per-step gate, and for the consequential a hardware-backed key signing exactly the bytes that will run after a
 biometric. The receiving side verifies the signature itself; the server only carries bytes. A persistent queue with
-batch approval makes this usable without weakening it. [Details](docs/features/approvals.md)
+batch approval and follow-on jobs makes this usable without weakening it. [Details](docs/features/approvals.md)
 
-**Keeping long work alive across restarts.** The voice side and the brain are separate processes with a versioned
-protocol. Restarts wait until nothing is being spoken, played or awaiting a fingerprint, and held reports are
-delivered afterwards, rewritten if the conversation moved on.
+**Keeping long work alive across restarts and limits.** The voice side and the brain are separate processes with a
+versioned protocol. Background jobs are service units with resume files, so they survive the conversation ending,
+the brain restarting or a usage limit. Restarts wait until nothing is being spoken, played or awaiting a fingerprint,
+and held reports are delivered afterwards, rewritten if the conversation moved on.
 
 **Running a fleet of agents safely and cheaply.** Ranks map to model class and risk. A helper is always ranked below
-its parent, depth and count are capped, heavy ranks are pinned to the strongest model, and routing is audited.
-Agents never edit the live system: they work in isolated git worktrees and open pull requests.
+its parent, depth and count are capped, heavy ranks are pinned to the strongest model, routing is audited, and guard
+marks pause heavy work near a plan limit; changing a mark needs approval. Agents never edit the live system: they
+work in isolated git worktrees and open pull requests. [Details](docs/features/agents.md)
+
+**Knowing the state without spending tokens.** A world-state snapshot every two minutes, a fixed-rule watcher, a
+doctor and one scheduler keep the system aware of itself; Claude is called for judgment, not for bookkeeping.
+[Details](docs/features/operations.md)
 
 **Reading the web without breaking rules.** The fetch ladder prefers official APIs, then plain requests, then
 browser-impersonating clients, then real browsers, then proxies, and stops at the first real content. It never goes
-past a login or paywall and records, per site, which rung works.
+past a login or paywall and records, per site, which rung works. [Details](docs/features/pipelines.md)
 
-**Voice that sounds intentional.** Paced delivery, an in-character audio effect, a pronunciation pipeline with a
-narrow learning path, and turn-taking that can hold a thinking pause open. Long requests are transcribed in pieces
-while the speaker is still talking.
+**Voice that sounds intentional.** Paced delivery, a pronunciation pipeline with a narrow learning path and
+context-aware heteronyms, and turn-taking that can hold a thinking pause open. Long requests are transcribed in pieces
+while the speaker is still talking. [Details](docs/features/voice.md)
 
-**One identity on three screens.** A shared token set and rank table, tested against a common vector file in both
-the server and Android repositories, means a re-theme is data, not a rewrite. Visual work is rendered from each
-surface's own code and verified by pixel sampling rather than by eye alone.
+**One identity on every screen, in any theme.** A shared token set and a rank table with stable role ids, tested
+against a common vector file in both the server and Android repositories, mean a re-theme is data, not a rewrite. The
+neutral theme was added across server, desk, phone, watch, tiles, widget and face while the existing theme's
+screenshots stayed pixel-identical. [Details](docs/features/theming.md)
 
 ## Engineering rigor
 
-- **10,307 automated tests passing** (9 skipped) as of 2026-12-16, across roughly 280 test modules. The Android
-  apps carry their own JVM unit, lint and screenshot suites.
+- **10,474 automated server tests passing** (9 skipped) per the last posted check run (2026-12-17), across about 290
+  test modules; the Android apps carry around 1,860 JVM unit tests plus lint and screenshot suites, run under every
+  theme.
 - **CI results on every pull request** are posted as GitHub check runs on the PR's head commit via the GitHub Checks
-  API (check name "oswin tests", with pass/fail counts and the names of any failing tests), authored by a dedicated
-  GitHub App identity rather than a personal login. The latest run reported `10307 passed, 9 skipped` with a
-  success conclusion.
+  API, authored by a dedicated GitHub App identity rather than a personal login.
 - **Pull-request workflow for agents:** every change in its own worktree and branch, tests before merge, merges by
-  the agent that owns the PR, fingerprint approval as the final failsafe at deploy.
+  the agent that owns the PR, the machinery's guard rails held for the owner, fingerprint approval as the final
+  failsafe at deploy.
 - **Signed deploys:** the phone verifies the raw commit it is asked to approve; hosts verify the record themselves
   and only move forward.
 - **Weekly self-audit:** a scheduled, read-only inspection using Claude on an evidence bundle with no transcripts.
-- **Scale:** roughly 800 commits in about six weeks; the server package is on the order of 110,000 lines of Python,
-  and the phone and watch are native Kotlin.
+- **Scale:** about 810 server commits in about six weeks; the server package is on the order of 110,000 lines of
+  Python, and the phone, watch and face are about 77,000 lines of native Kotlin.
+
+More in [Rigor](docs/features/rigor.md).
 
 ## Technology
 
 Python (asyncio, local speech and TTS models, GPU workers), Claude via the Agent SDK, Kotlin with Jetpack Compose,
-Wear OS, Filament 3D rendering, Android Keystore/StrongBox and biometrics, Go-based mobile networking, systemd,
-Git worktrees, GitHub Apps and the Checks API, Blender-scripted asset pipelines.
+Wear OS and the Watch Face Format, Qt Quick for the desk overlay, a terminal UI toolkit for the cockpit, Android
+Keystore/StrongBox and biometrics, Go-based mobile networking on a private mesh network, systemd, Git worktrees,
+GitHub Apps and the Checks API, MCP, Filament 3D rendering and Blender-scripted asset pipelines (personal themes).
 
 ## Repository contents
 
 - [`docs/architecture.md`](docs/architecture.md): the architecture and the decisions behind it
-- [`docs/features/`](docs/features): [voice](docs/features/voice.md), [phone](docs/features/phone.md),
-  [watch](docs/features/watch.md), [approvals](docs/features/approvals.md), [avatar](docs/features/avatar.md)
-- [`media/`](media): emulator screenshots and avatar renders
+- [`docs/features/`](docs/features): [approvals](docs/features/approvals.md), [agents](docs/features/agents.md),
+  [voice](docs/features/voice.md), [phone](docs/features/phone.md), [watch](docs/features/watch.md),
+  [keyboard](docs/features/keyboard.md), [avatar](docs/features/avatar.md), [cockpit](docs/features/cockpit.md),
+  [operations](docs/features/operations.md), [pipelines](docs/features/pipelines.md),
+  [network](docs/features/network.md), [rigor](docs/features/rigor.md), [theming](docs/features/theming.md)
+- [`docs/diagrams/`](docs/diagrams): Mermaid sources for the diagrams, with the neutral render config
+- [`media/neutral/`](media/neutral): the primary screenshots and renders (neutral theme)
+- [`media/necron/`](media/necron): the same screens in the personal theme, for the theming page
+- [`media/diagrams/`](media/diagrams): rendered diagrams
