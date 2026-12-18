@@ -59,8 +59,9 @@ value older than its window shows a dash rather than a stale number.
 
 ## Approvals and security
 
-- **Hold to approve**: a 1.2 s hold ring; releasing early does nothing. Only ordinary-risk steps can be approved on
-  the wrist; a high-risk one says "Needs your phone".
+- **Hold to approve**: a 1.2 s hold ring; releasing early does nothing. Hold-to-approve takes ordinary-risk steps
+  only; a high-risk one says "Needs your phone". (A spoken go-ahead goes through the voice ladder instead, which
+  checks the voiceprint and falls back to the phone's fingerprint; see [Voice](voice.md).)
 - **The watch key**: P-256 in StrongBox where available, usable only while the watch is unlocked, with attestation.
   Step-up signatures cover the host, the server challenge and the action text.
 - **A read-only view of the approval queue** ("N steps waiting").

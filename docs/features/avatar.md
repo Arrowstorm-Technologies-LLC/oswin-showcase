@@ -51,7 +51,7 @@ rank shows as the cluster's density, brightness and trail length.
 
 ## Earlier generations
 
-Under the personal themes the same slot holds a 3D servo-skull rendered with Filament from a glTF asset (its jaw and
+Under the personal themes the same slot holds a 3D skull rendered with Filament from a glTF asset (its jaw and
 vents follow the voice; built and rigged headlessly with Blender scripts so builds are reproducible) and, later, a
 hologram glyph with per-rank glyph badges. Both are shown on the [Theming](theming.md) page; the state stream, seats,
 moons and rules they draw are the same.
