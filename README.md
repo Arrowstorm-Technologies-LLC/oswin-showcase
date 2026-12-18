@@ -87,10 +87,11 @@ conversation needs a response in about one. A separate, tool-less fast model rea
 model works. It is boxed in: it cannot plan, promise, call tools or approve anything, and fixed rules check every
 line before it is spoken. The speed comes from a model that is not trusted with anything.
 
-**Never letting the assistant approve its own actions.** Approving by voice or by chat text is spoofable and
-ambiguous. So approvals are layered: free reads, a rule-based yes with a small no-tools judge as a tiebreaker, a
-per-step gate, and for the consequential a hardware-backed key signing exactly the bytes that will run after a
-biometric. The receiving side verifies the signature itself; the server only carries bytes. A persistent queue with
+**Never letting the assistant approve its own actions.** Approving by chat text or by an unverified voice is
+spoofable and ambiguous. So approvals are layered: free reads, a rule-based yes with a small no-tools judge as a
+tiebreaker, a per-step gate (where a go-ahead spoken into the owner's own phone or watch must pass a local voiceprint
+check, with a fingerprint fallback), and for the consequential a hardware-backed key signing exactly the bytes that
+will run after a biometric; voice never approves those. The receiving side verifies the signature itself; the server only carries bytes. A persistent queue with
 batch approval and follow-on jobs makes this usable without weakening it. [Details](docs/features/approvals.md)
 
 **Keeping long work alive across restarts and limits.** The voice side and the brain are separate processes with a

@@ -179,7 +179,8 @@ dialogs stay dark in every theme by design.
   tiles, widget, watch, CLI); the owner picked "Field", a sphere of light points with agents as point clusters that
   draw their own fading orbits.
 - **The old look was proven untouched.** The personal theme's screenshot tests stayed pixel-identical (46 of 46 app
-  shots) and every test suite stayed green under all three packs.
+  shots); the neutral and personal-theme suites passed, and the first theme's suite matched main (two known art-test
+  failures there, unchanged).
 
 ## What is not themed yet
 
