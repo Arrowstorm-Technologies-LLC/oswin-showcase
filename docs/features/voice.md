@@ -1,8 +1,10 @@
-# Voice
+# Voice and conversation
 
-OSWIN is a wake-word voice agent. You say its name and talk; it answers in a British-butler voice as the "Master
-Control Engram" of a Necron tomb (the current theme). Claude is the reasoning layer; almost everything else on the
-audio path runs locally.
+OSWIN is a wake-word voice agent. You say its name and talk; it answers in a steady, concise voice. Claude is the
+reasoning layer; almost everything else on the audio path runs locally. The persona (its manner, address and canned
+lines) is part of the theme pack: in the neutral theme it is a plain professional assistant, "the Coordinator"
+(still a working draft); the personal theme carries an in-character persona and an audio effect (see
+[Theming](theming.md)).
 
 ## The audio path
 
@@ -14,19 +16,50 @@ mic -> voice-activity gate -> small always-on spotter -> larger speech model con
 - **Audio never touches disk and never leaves the machine.** Until the wake word is confirmed, audio lives in a short
   RAM ring buffer that is constantly overwritten. The only thing sent to a cloud model is the transcribed text of a
   request.
-- **Two-stage wake detection.** A tiny always-on spotter is deliberately over-eager; a stronger local model confirms
-  before anything wakes. Names that speech models mis-hear are handled with a confirmation stage rather than by
-  loosening the first one.
+- **Two-stage wake detection.** A tiny always-on spotter is deliberately over-eager; a stronger local model (about
+  290 ms on the GPU) confirms before anything wakes. Names that speech models mis-hear are handled with a
+  confirmation stage rather than by loosening the first one, and a shadow mode compares candidate detectors on live
+  audio without acting on them.
 - **Long requests are fine.** A request can run up to ten minutes. Long turns are transcribed in pieces while the
   speaker is still talking, so a ten-minute ramble costs well under a second after the last word. An optional local
   turn-taking model hears whether a pause sounds finished, so a thinking pause is not cut off.
-- **Active listening.** The avatar nods and leans in while you talk. During long turns OSWIN gives a short spoken
+- **Active listening.** The avatar leans in while you talk. During long turns OSWIN gives a short spoken
   acknowledgement now and then, never inside a short request and never while the mic is gated.
 - **Conversation window.** After two quick exchanges it keeps listening without the wake word for a short time. Words
   that arrive after the usual follow-up period pass through a "was that meant for OSWIN?" gate (local rules, then a
   small local model), so a conversation in the room does not trigger it.
-- **Soft cut-in.** Talking over a reply pauses it at once; the new words are judged, then it either takes them or
-  resumes where it paused.
+- **Soft cut-in** (opt-in). Talking over a reply pauses it at once; the new words are judged, then it either takes
+  them or resumes where it paused.
+- **Audio ducking.** Games and media are turned down while OSWIN listens or speaks, and restored after.
+- **A tone layer** compares how something was said with the speaker's usual delivery and keeps only numbers, never
+  audio or words.
+
+## Where the voice lives
+
+The speech stack runs on the server's GPU; the desk is a **thin audio terminal** (a microphone, speakers and the
+overlay), so the phone and watch keep working with the desk switched off. Replies can be pinned to the desk, the
+phone or the watch, or follow whichever device spoke last, with a short grace period.
+
+**Pad voice (new).** When the desk is off or the owner is away, a phone resting on its wireless charging pad becomes
+the room's ear: the phone runs its own wake-word spotter in a 1.8 s RAM ring, cuts one clip after a wake (wake word
+included, ended at a pause), and sends only that clip. Nothing is sent without a wake, nothing while a reply plays, and
+the mic never opens while another capture is running. A setting lifts the pad requirement so the phone listens
+whenever the app is connected, still only while the server asks for it.
+
+**Spoken go-aheads on phone and watch (new).** A yes said into the phone or watch, after the question was spoken on
+that same device within the last few minutes, can approve the step by voice:
+
+1. The clip is scored by a local speaker-verification model on that device's own channel. A strong match over enough
+   speech approves the step.
+2. A weak match is asked again once, a little longer.
+3. A second weak match falls back to the phone's fingerprint prompt.
+
+A spoken "no" is taken at once. This deliberately covers only spoken go-aheads on the owner's own devices: privileged
+scripts, the approval queue, signed deploys, secrets, device enrollment and the desk are untouched and still need the
+hardware-key path described in [Approvals](approvals.md). One switch returns every phone go-ahead to the fingerprint.
+
+**Speaker scoring** elsewhere is a convenience and a bystander filter (is this the owner, or someone in the room?),
+run in shadow first and scored per device channel. It is never used to unlock anything else.
 
 ## The fast talker
 
@@ -40,27 +73,35 @@ The rule behind this design: the fast voice may make the system feel alive, but 
 - **Paced delivery.** Breaths between sentences, beats at pauses, slower delivery for key lines, and short sentences of
   one thought read together so intonation carries. The first sentence is spoken alone so the voice starts as early as
   it can.
-- **A vox-caster effect** (band-pass, light drive, a quiet hiss only while speaking) is level-matched to the dry voice
-  and adds about 8 ms.
-- **Pronunciation pipeline.** A seed dictionary, heteronym handling and a narrow learning path for unknown words keep
-  names and jargon correct. Only a single word and its phonemes are ever learned, never the user's sentences.
-- **Question contour.** A GPU voice model produces natural rising intonation for questions.
+- **A theme audio effect** (in the personal theme, a radio-style band-pass with light drive and a quiet hiss only
+  while speaking) is level-matched to the dry voice and adds about 8 ms. The neutral theme speaks dry.
+- **Pronunciation pipeline.** A seed dictionary, context-aware heteronyms (for example, "résumé" the document versus
+  "resume" the verb) and a narrow learning path for unknown words keep names and jargon correct. Only a single word
+  and its phonemes are ever learned, never the user's sentences. The phone app has a dictionary screen to teach a word
+  by saying it and preview it.
+- **Question contour.** A GPU voice model produces natural rising intonation for questions; a director layer picks
+  pace and prosody by mood.
+- **Guided voice sign-up** enrolls a speaker for the desk, phone or watch, driven from the phone.
 
 ## Talk, then act
 
 OSWIN separates thinking aloud from commissioning work. It reads what each message is *for*, every turn, with no modes
 or trigger words, and only offers a plan once the conversation has become something to do. Reading and looking things
 up happen at once; changes need one approval per task (see [Approvals](approvals.md)). Bigger work goes to ranked
-background agents so the conversation stays free: ask how a job is going, add to it, cancel it, or talk about
-something else. When a job finishes, a chime plays and the report is delivered, but never into the middle of a
-conversation. Reports that would interrupt are held and delivered afterwards, and rewritten if the conversation has
-moved on, so they never ask again for something already answered.
+background agents so the conversation stays free (see [Agents](agents.md)): ask how a job is going, add to it, cancel
+it, or talk about something else. When a job finishes, a chime plays and the report is delivered, but never into the
+middle of a conversation. Reports that would interrupt are held and delivered afterwards, and rewritten if the
+conversation has moved on, so they never ask again for something already answered.
 
-## Away mode and resilience
+## Away mode, call mode and resilience
 
-An away mode holds reports and step confirmations in silence until the owner is back. The voice side and the brain are
-separate processes, so restarting the voice side never interrupts running work, and a restart waits until nothing is
-being spoken, played or awaiting a fingerprint.
+- **Away mode** holds reports and step confirmations in silence until the owner is back.
+- **Call mode** lets OSWIN take part in a call with other people: callers can talk to it, but a caller can never
+  approve anything.
+- **Restart safety.** The voice side and the brain are separate processes, so restarting the voice side never
+  interrupts running work, and a restart waits until nothing is being spoken, played or awaiting a fingerprint.
+- **Hardware controls.** A Stream Deck plugin gives push-to-talk and controls on the desk; the CLI has the same verbs
+  (mute, talk, stop, replies, away, call; see [Cockpit](cockpit.md)).
 
 ## Live demo
 

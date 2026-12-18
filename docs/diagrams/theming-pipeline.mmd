@@ -1,0 +1,19 @@
+flowchart LR
+  MAP["<b>Theme map</b> (record of every value)<br/>palette · type · shape · motion · icons<br/>sound · voice · avatar · persona · rank names"]
+  PACK["<b>Run-time pack</b> (server)<br/>colors, console marks, overlay avatar,<br/>persona paragraphs, parse rule"]
+  RT["<b>Rank table vector file</b><br/>role id · letter · display · color<br/>byte-identical in both repos"]
+  ALIAS["<b>Legacy id aliases</b><br/>old records keep their role"]
+  SRV["<b>Server surfaces</b><br/>persona and voice · CLI dashboard<br/>console · desk overlay"]
+  APP["<b>App build flag</b> (one per build)<br/>shared tokens · rank marks · resource overlays<br/>phone · watch · tiles · widget · face"]
+  TEST["<b>Guards</b><br/>sync tests in both repos · token checker<br/>screenshot tests · leftover-name scan"]
+  MAP --> PACK
+  MAP --> RT
+  ALIAS --> SRV
+  PACK -->|"one config key"| SRV
+  RT --> SRV
+  RT --> APP
+  MAP --> APP
+  SRV --> TEST
+  APP --> TEST
+  classDef accent fill:#161F33,stroke:#5B8CFF,color:#E8EAED
+  class MAP,RT accent
