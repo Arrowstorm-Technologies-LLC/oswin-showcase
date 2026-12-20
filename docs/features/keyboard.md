@@ -25,3 +25,11 @@ notifications is opt-in per app and per conversation.
 
 One screen to enable and choose the keyboard, grant the mic permission, set translation languages, and pick the apps
 and conversations that get notification translation.
+
+## On film
+
+[![Dictation in any app, then a translation to check](../../media/reels/posters/f-keyboard.jpg)](../../media/reels/ecosystem-dense.mp4)
+
+- [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 8 at 6:50: dictation, then a Spanish translation shown for you to check before it replaces your text (the app's own demo host and invented sentences).
+
+All reels and their chapters: [Reels](../reels.md).

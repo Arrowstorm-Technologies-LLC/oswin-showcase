@@ -93,3 +93,13 @@ shown here.
   version-code bands, while sideloaded builds and their self-update stay unchanged.
 - Wear OS emulators are used for layout and state checks; real-device-only behavior (gestures, sensors) is called out
   separately in the repository notes rather than assumed.
+
+## On film
+
+[![The watch face as the dashboard](../../media/reels/posters/f-watch.jpg)](../../media/reels/ecosystem-dense.mp4)
+
+- [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 4 at 2:56: the face as a dashboard, tiles, push-to-talk and hold to approve.
+- [first cut](../../media/reels/ecosystem-first-cut.mp4) at 2:03.
+- [conversation reel](../../media/reels/conversation-b-captions.mp4) ([stand-in voice cut](../../media/reels/conversation-a-voice.mp4)) at 1:40: the report spoken on the wrist.
+
+All reels and their chapters: [Reels](../reels.md).

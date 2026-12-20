@@ -111,3 +111,13 @@ and cleared from the clipboard after ten minutes. Guests get their own isolated 
 - Around 1,860 JVM unit tests plus lint and screenshot suites, run under every theme (see [Rigor](rigor.md)).
 - Debug builds expose scripted demo states (phase, jobs, progress, usage, chat), which is how every screenshot in
   this repository was produced on an emulator with demo data and no server.
+
+## On film
+
+[![The phone chapter: push-to-talk, with its desk and watch counterparts](../../media/reels/posters/f-phone.jpg)](../../media/reels/ecosystem-dense.mp4)
+
+- [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 3 at 1:35: dashboard, push-to-talk, conversation, schedule, usage limits, desk view, widget and light mode, each beside its counterpart; the camera at 6:35.
+- [first cut](../../media/reels/ecosystem-first-cut.mp4) at 1:08: also the secret paste panel and the VPN exit picker.
+- [conversation reel](../../media/reels/conversation-b-captions.mp4) ([stand-in voice cut](../../media/reels/conversation-a-voice.mp4)) at 0:40: the plan approval on the phone.
+
+All reels and their chapters: [Reels](../reels.md).

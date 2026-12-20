@@ -68,3 +68,14 @@ owner is doing at that moment on that device.
   default, revocable and wipeable. A caller in call mode can talk to OSWIN but never approve.
 - **Read-only security checks** look for exposure (for example, remote root login) and report without changing
   anything; a weekly read-only security review runs on an evidence bundle (see [Operations](operations.md)).
+
+## On film
+
+[![The root step on the phone: one touch on the real fingerprint prompt signs those exact bytes](../../media/reels/posters/f-approvals.jpg)](../../media/reels/ecosystem-dense.mp4)
+
+- [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 6 at 4:24: the root script review on the phone, the real system fingerprint prompt, the terminal waiting and then running; then the secret paste panel with its prefix check.
+- [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 1 at 0:08: one root step waiting on desk, phone and watch at once, cleared once.
+- [conversation reel](../../media/reels/conversation-b-captions.mp4) ([stand-in voice cut](../../media/reels/conversation-a-voice.mp4)) at 0:40: a spoken go-ahead, then the real "Approve the plan" fingerprint prompt.
+- [first cut](../../media/reels/ecosystem-first-cut.mp4) at 0:06: the same root step across all three screens.
+
+All reels and their chapters: [Reels](../reels.md).

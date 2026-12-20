@@ -38,7 +38,22 @@ provable human control, at a measured cost, reachable from any device.
 
 See the [architecture overview](docs/architecture.md) for how the pieces fit and why.
 
+For the curious: a runnable piece of the fetch ladder, written in an invented rune script, is waiting to be decoded
+in [the rune file](docs/rune-puzzle/README.md).
+
 ![Architecture](media/diagrams/architecture.png)
+
+## Reels
+
+[![One request on desk, phone and watch: the ecosystem reel](media/reels/posters/ecosystem-dense.jpg)](media/reels/ecosystem-dense.mp4)
+
+- **[The ecosystem reel](media/reels/ecosystem-dense.mp4)** (8:06, dense cut): one request followed across desk, phone
+  and watch, then ten chapters covering the desk, phone, watch, hands-free voice, approvals with the real fingerprint
+  prompt, the agent fleet, the fetch ladder, the keyboard and self-maintenance.
+- **[OSWIN in conversation](media/reels/conversation-b-captions.mp4)** (2:27): the spoken loop. A question asked aloud,
+  a plan read back, a spoken go-ahead and a fingerprint on the phone, a lead job that brings in helpers mid-job, and
+  one report spoken on the watch ([stand-in voice cut](media/reels/conversation-a-voice.mp4)).
+- All reels, their chapters and which feature appears where: **[Reels](docs/reels.md)**.
 
 ## Screens
 
@@ -79,6 +94,9 @@ byte-for-byte across both repositories, and a re-theme pipeline that treats a ne
 > **Placeholder.** A recorded demo of the voice interaction will go here.
 >
 > `[ video: wake word -> request -> spoken reply -> background job -> report ]`
+>
+> Until then, [OSWIN in conversation](media/reels/conversation-a-voice.mp4) shows the same loop with a synthetic
+> stand-in for the user's voice and OSWIN's live voice.
 
 ## What was hard, and how it was solved
 
@@ -154,7 +172,10 @@ GitHub Apps and the Checks API, MCP, Filament 3D rendering and Blender-scripted 
   [keyboard](docs/features/keyboard.md), [avatar](docs/features/avatar.md), [cockpit](docs/features/cockpit.md),
   [operations](docs/features/operations.md), [pipelines](docs/features/pipelines.md),
   [network](docs/features/network.md), [rigor](docs/features/rigor.md), [theming](docs/features/theming.md)
+- [`docs/reels.md`](docs/reels.md): every demo reel, its chapters, and a map from feature to footage
+- [`docs/rune-puzzle/`](docs/rune-puzzle/README.md): the rune file, a fetch-ladder puzzle
 - [`docs/diagrams/`](docs/diagrams): Mermaid sources for the diagrams, with the neutral render config
 - [`media/neutral/`](media/neutral): the primary screenshots and renders (neutral theme)
 - [`media/necron/`](media/necron): the same screens in the personal theme, for the theming page
 - [`media/diagrams/`](media/diagrams): rendered diagrams
+- [`media/reels/`](media/reels): the reels as 720p MP4, with poster stills

@@ -187,3 +187,21 @@ dialogs stay dark in every theme by design.
 The neutral pack uses the existing synthesized chimes and the configured voice, and a few server-side lines that
 brief background agents still name ranks in code. The persona text for the neutral pack ("the Coordinator") is a
 working draft.
+
+## On film
+
+Both ecosystem reels end on the same move: desk, phone and watch together in Graphite, then a single wipe re-skins
+all three into the personal pack on the score's big drop. App themes are build variants, so each wipe joins two
+identical takes recorded once per theme; the claim is one theme pack for every surface, not a live switch.
+
+| Dense cut finale (0:35) | First cut finale (0:21) |
+|---|---|
+| [![Dense cut finale](../../media/reels/posters/ecosystem-dense-finale.jpg)](../../media/reels/ecosystem-dense-finale.mp4) | [![First cut finale](../../media/reels/posters/ecosystem-first-cut-finale.jpg)](../../media/reels/ecosystem-first-cut-finale.mp4) |
+
+The three earlier per-device reels each wipe from Graphite to the personal pack midway through the same take:
+
+| Terminal (0:41) | Phone (0:46) | Watch (0:48) |
+|---|---|---|
+| [![Terminal reel](../../media/reels/posters/early-terminal.jpg)](../../media/reels/early-terminal.mp4) | [![Phone reel](../../media/reels/posters/early-phone.jpg)](../../media/reels/early-phone.mp4) | [![Watch reel](../../media/reels/posters/early-watch.jpg)](../../media/reels/early-watch.mp4) |
+
+All reels and their chapters: [Reels](../reels.md).

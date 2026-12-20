@@ -68,3 +68,13 @@ are posted on each pull request as a check run by the same identity (see [Rigor]
 uses, files changed and cost land in a live ledger that the cockpit and the usage reports read.
 
 ![The CLI cockpit with a busy job tree](../../media/neutral/cli-split.png)
+
+## On film
+
+[![A lead job starts two helpers mid-job; they appear under it on desk, phone and watch](../../media/reels/posters/f-agents.jpg)](../../media/reels/conversation-b-captions.mp4)
+
+- [conversation reel](../../media/reels/conversation-b-captions.mp4) ([stand-in voice cut](../../media/reels/conversation-a-voice.mp4)) at 1:00: the lead starts two helpers that were not in the plan, and they fold back into it before one report.
+- [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 7 at 5:03: a read-only desk look by an Analyst, research batches and the weekly audit's research pass.
+- [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 1 at 0:08: one job and its helper on every board.
+
+All reels and their chapters: [Reels](../reels.md).
