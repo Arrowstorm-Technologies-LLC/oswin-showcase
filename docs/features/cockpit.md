@@ -40,3 +40,12 @@ times are 12-hour.
   parsing messages.
 - **Themed, not hard-coded.** The console's marks, bars and colors come from the active theme pack; the same
   dashboard under the personal theme is on the [Theming](theming.md) page.
+
+## On film
+
+[![The desk: the dashboard and job tree, with a ticker of the CLI's verbs](../../media/reels/posters/f-cockpit.jpg)](../../media/reels/ecosystem-dense.mp4)
+
+- [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 2 at 1:04: the dashboard, job tree and schedule, and a ticker of the verbs.
+- [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 10 at 7:38: `oswin doctor` and history search.
+
+All reels and their chapters: [Reels](../reels.md).

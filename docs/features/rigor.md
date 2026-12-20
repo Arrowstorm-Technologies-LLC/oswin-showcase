@@ -44,3 +44,8 @@
 
 About 810 commits on the server since early November 2026; the server package is on the order of 110,000 lines of
 Python, and the phone, watch and face are about 77,000 lines of Kotlin (not counting the forked keyboard).
+
+## On film
+
+No reel covers tests, CI check runs or signed deploys yet. Every other page links its footage; see
+[Reels](../reels.md).

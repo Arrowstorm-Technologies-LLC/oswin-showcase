@@ -19,6 +19,9 @@ It never goes past a login or a paywall, records per site which rung works, and 
 *why* (blocked, login, paywall, not found) rather than returning an empty page. Text can be filtered to the main
 content, a section or a pattern, and statistics show the ladder's hit rate per host.
 
+A trimmed, runnable miniature of the ladder is published here as a puzzle, written in an invented rune script:
+[the rune file](../rune-puzzle/README.md). On film: the [dense cut](../../media/reels/ecosystem-dense.mp4) at 6:05.
+
 ## The modding forge
 
 A server-side pipeline that designs, builds, checks, installs and rolls back game mods across machines: a mirror of
@@ -56,3 +59,15 @@ are refused access to the store. No health values appear in this showcase.
 - **Translation** for the keyboard (see [Keyboard](keyboard.md)), served by the server.
 - **File sharing.** A private network share with a quiet notice on the phone, and a peer-to-peer file route between
   devices (see [Network](network.md)).
+
+## On film
+
+[![The fetch ladder, a real run: the plain request hits a challenge and the next rung reads the page](../../media/reels/posters/f-pipelines.jpg)](../../media/reels/ecosystem-dense.mp4)
+
+- [dense cut](../../media/reels/ecosystem-dense.mp4) at 6:05: the fetch ladder, a real run against a public page.
+- [dense cut](../../media/reels/ecosystem-dense.mp4) at 5:20: the modding forge (build, checks, approve, install, rollback point); 5:35: research batches.
+- [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 9 at 7:12: the news digest and the job hunt (sample data only).
+- Not filmed: the compendium keeper and the opt-in sleep pipeline (left out on purpose).
+- The [rune puzzle](../rune-puzzle/README.md) is a trimmed, runnable piece of the fetch ladder written in an invented script.
+
+All reels and their chapters: [Reels](../reels.md).

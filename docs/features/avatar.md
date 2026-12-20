@@ -55,3 +55,12 @@ Under the personal themes the same slot holds a 3D skull rendered with Filament 
 vents follow the voice; built and rigged headlessly with Blender scripts so builds are reproducible) and, later, a
 hologram glyph with per-rank glyph badges. Both are shown on the [Theming](theming.md) page; the state stream, seats,
 moons and rules they draw are the same.
+
+## On film
+
+[![The phone as a desk display: the Field avatar, with the desk overlay and watch beside it](../../media/reels/posters/f-avatar.jpg)](../../media/reels/ecosystem-first-cut.mp4)
+
+- [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 2 at 1:04: the desk overlay cycling through listening, thinking, speaking and jobs in orbit; the phone's desk view in chapter 3.
+- [first cut](../../media/reels/ecosystem-first-cut.mp4) at 1:08: the phone's desk view next to the desk overlay and the watch.
+
+All reels and their chapters: [Reels](../reels.md).

@@ -55,3 +55,13 @@ change, and mirrored one way to a calendar.
 
 A multi-provider router and a nightly reflection pass are designed but deliberately not running; the planned catalog
 of autonomous audit fixes is approved in principle and waits for its first reviewed dry run.
+
+## On film
+
+[![One read-only health check: oswin doctor](../../media/reels/posters/f-operations.jpg)](../../media/reels/ecosystem-dense.mp4)
+
+- [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 10 at 7:38: `oswin doctor` (7:45) and history search (7:55).
+- [dense cut](../../media/reels/ecosystem-dense.mp4) at 5:45: the weekly audit's research pass (finds sorted by impact; proposals only).
+- [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 3: usage limits on the phone.
+
+All reels and their chapters: [Reels](../reels.md).

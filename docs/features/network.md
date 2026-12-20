@@ -37,3 +37,13 @@ is verified in CI.
 ## Parked on purpose
 
 Location features on the watch (blocked on a security review) and further voiceprint tiers are designed and parked.
+
+## On film
+
+[![Move the VPN exit from any screen](../../media/reels/posters/f-network.jpg)](../../media/reels/ecosystem-dense.mp4)
+
+- [dense cut](../../media/reels/ecosystem-dense.mp4) at 6:15: the VPN exit moved from the terminal, with the phone picker and the watch tile following; 6:25: files landing on the share with the phone's notice.
+- [first cut](../../media/reels/ecosystem-first-cut.mp4) at 1:08: the VPN exit picker on the phone.
+- Not filmed: guests and QR onboarding, the game host, the field stick.
+
+All reels and their chapters: [Reels](../reels.md).

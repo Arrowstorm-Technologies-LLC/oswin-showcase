@@ -106,3 +106,13 @@ conversation has moved on, so they never ask again for something already answere
 ## Live demo
 
 See the placeholder in the [README](../../README.md#live-voice-demo).
+
+## On film
+
+[![Hands-free: the wake word at the desk or on the phone's charging pad](../../media/reels/posters/f-voice.jpg)](../../media/reels/ecosystem-dense.mp4)
+
+- [conversation reel](../../media/reels/conversation-b-captions.mp4) ([stand-in voice cut](../../media/reels/conversation-a-voice.mp4)), all of it: a spoken ask, the plan read back, a spoken go-ahead on the phone, and the report spoken on the watch. In cut A the user's side is a stock synthetic stand-in voice; the assistant is OSWIN's live voice.
+- [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 5 at 3:42: the wake word, call mode and away mode.
+- The recorded live voice demo is still to come (see the [README](../../README.md#live-voice-demo)).
+
+All reels and their chapters: [Reels](../reels.md).
