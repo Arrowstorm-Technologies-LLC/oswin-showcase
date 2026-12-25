@@ -2,11 +2,10 @@
 
 ## Tests
 
-- **Server: 10,474 automated tests passing** (9 skipped), per the last check run posted on a pull request
-  (2026-12-17), across about 290 test modules.
-- **Apps:** around 1,860 JVM unit tests plus Android lint and screenshot tests, across roughly 200 test files. The
-  suites run under all three theme packs, and the personal theme's screenshots were confirmed
-  pixel-identical after the neutral theme landed.
+- **Server: 18,874 automated tests passing** (67 skipped) in a check run posted on a pull request on 2026-12-24, across
+  487 test modules. The next run had 18,898 passing and one failure, in a test that depends on timing under load.
+- **Apps:** about 2,060 test functions, unit and screenshot, across 242 test files (counted 2026-12-24), plus Android
+  lint. The suites run once per theme, and each new theme had to leave the older ones' screenshots pixel-identical.
 - **Cross-repository vectors.** The phone protocol and the rank table are tested on both sides against shared vector
   files, so the server and the apps cannot drift unnoticed.
 - **A frozen prompt surface.** The assembled system prompts are snapshot-tested.
@@ -42,8 +41,9 @@
 
 ## Scale
 
-About 810 commits on the server since early November 2026; the server package is on the order of 110,000 lines of
-Python, and the phone, watch and face are about 77,000 lines of Kotlin (not counting the forked keyboard).
+Measured on 2026-12-24: 1,025 commits on the server since early November 2026 and 555 on the apps since mid-November,
+merges included; about 145,000 lines of Python in the server package; and about 93,000 lines of Kotlin in the phone and
+watch apps, tests included, not counting the forked keyboard.
 
 ## On film
 

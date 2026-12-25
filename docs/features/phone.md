@@ -5,23 +5,24 @@ approval surface, not a thin remote, and it speaks a documented phone protocol (
 another client could be written from the document alone). One connection carries enrollment, sign-in, chat, audio,
 confirmations and step-ups.
 
-| Dashboard | Jobs | Terminal | Desk view |
+| Dashboard | Jobs | Chat | Desk view |
 |---|---|---|---|
-| ![](../../media/neutral/phone-dashboard.png) | ![](../../media/neutral/phone-dashboard-jobs.png) | ![](../../media/neutral/phone-terminal.png) | ![](../../media/neutral/phone-avatar-jobs.png) |
+| ![](../../media/neutral/phone-dashboard.png) | ![](../../media/neutral/phone-dashboard-jobs.png) | ![](../../media/neutral/phone-chat.png) | ![](../../media/neutral/phone-avatar-jobs.png) |
 
 The same screens follow the system's light setting:
 
-| Dashboard | Jobs | Terminal | Desk view |
+| Dashboard | Jobs | Chat | Desk view |
 |---|---|---|---|
-| ![](../../media/neutral/phone-dashboard-light.png) | ![](../../media/neutral/phone-dashboard-jobs-light.png) | ![](../../media/neutral/phone-terminal-light.png) | ![](../../media/neutral/phone-avatar-jobs-light.png) |
+| ![](../../media/neutral/phone-dashboard-light.png) | ![](../../media/neutral/phone-dashboard-jobs-light.png) | ![](../../media/neutral/phone-chat-light.png) | ![](../../media/neutral/phone-avatar-jobs-light.png) |
 
 ## Voice and conversation
 
 - **Push-to-talk** from the screen, a slide-up mic panel, the notification (including the lock screen), the
   lock-screen media controls and a Quick Settings tile. The microphone opens only on a press and closes after
   sending; it is never left open.
-- **The terminal** is a chat transcript with attachments and boxes for plans, confirmations, questions and steps,
-  rendered by a small hand-written Markdown renderer. Typed and spoken turns mix freely.
+- **Chat** is a transcript with attachments and boxes for plans, confirmations, questions and steps,
+  rendered by a small hand-written Markdown renderer. Typed and spoken turns mix freely. (The screen was called
+  "Terminal" until the phone gained a [real one](#a-real-terminal).)
 - **Replies keep playing** in the background and with the screen locked, via a foreground service and media session;
   barge-in, stop and "hear again" work from the app or the lock screen.
 - **Reply routing.** "Replies play on" the desk or the phone (the watch pin is held on the server).
@@ -34,6 +35,38 @@ The same screens follow the system's light setting:
   stripped on the server.
 - **Assistant choice.** The reasoning engine can be Claude or ChatGPT.
 
+## Reminders
+
+One page holds reminders to yourself, the walk reminder and approved texts to other people, with the reply permissions
+beside them. It has [a page of its own](reminders.md).
+
+## Settings with one wake word switch
+
+Listening used to be spread over several switches. There is now **one Wake word switch** and one question under it,
+*Where the phone listens*: on the pad, on any charger, or anywhere while connected. When the wake word is not
+listening, the app says why instead of just staying quiet. The rest is grouped (Voice and desk, Assistant, Appearance,
+Features), with the rare options folded under Advanced.
+
+| Settings | Terminal (demo build) |
+|---|---|
+| ![](../../media/neutral/phone-settings.png) | ![](../../media/neutral/phone-shell.png) |
+
+*The terminal picture is the debug build's local echo with no server behind it, as it says on screen.*
+
+## A real terminal
+
+The phone can open an actual shell on the home server. That is the most powerful thing the app can do, so it is also
+the most fenced:
+
+- It runs as the owner's ordinary user, never root.
+- It has **its own hardware key**, separate from the approval key, and every session needs a fresh fingerprint. The
+  server sends a single-use challenge good for 60 seconds, and starts no shell until the signature checks out.
+- One session at a time. It ends after 15 idle minutes, after two minutes in the background, when the screen locks, and
+  at eight hours regardless.
+- Screenshots are blocked. Only the start and end of a session are logged, never what was typed or shown.
+- There is no call that lets an agent attach to a session or type into one. The watch does not get it.
+- The [OSWIN Keyboard](keyboard.md) shows a row of terminal keys there, and pasting several lines asks first.
+
 ## Dashboard, jobs and usage
 
 - **Dashboard home**: the avatar, status plates, what is waiting for the owner, jobs, usage, server state and controls.
@@ -44,7 +77,9 @@ The same screens follow the system's light setting:
 - **Schedule**: pause, resume, reschedule and add scheduled jobs, one fingerprint per change.
 - **VPN exit picker**: country, city or server search with starred spots; it survives link drops (see
   [Network](network.md)).
-- **Notifications**: a quiet "N reports waiting" count, an in-app tray, deep links straight to a dashboard section.
+- **Notifications**: a quiet "N reports waiting" count that counts finished jobs only, one tap to the next report, an
+  in-app tray, and deep links straight to a dashboard section. A notifications page sends a test notice, each kind has
+  its own system channel, and a lost connection is announced only after 45 seconds, so a brief drop stays quiet.
 - **Fold-aware layout** that splits at a hinge, and crash reports and voice-service diagnostics sent to the server
   (never screen content or speech).
 
@@ -69,8 +104,9 @@ The phone is the owner's strongest approval device. See [Approvals](approvals.md
 - **Deploy approval** verifies the commit itself and shows its subject, author, parents and risk flags.
 - **The approval queue** with Approve all, step-ups, and a **secret paste panel**: an empty, no-autofill box whose
   contents are sealed to the requesting key and wiped.
-- Approval screens are never shown on the lock screen. Key management, device handover and lost-phone flows are
-  guided.
+- **Short go-aheads open the system fingerprint prompt directly**; a longer step shows its whole signed text first, with
+  hidden characters spelled out. A held step may appear over the lock screen, but it still needs a fresh fingerprint.
+- Key management, device handover and lost-phone flows are guided.
 
 ## Files, clipboard and sharing
 
@@ -98,7 +134,8 @@ and cleared from the clipboard after ten minutes. Guests get their own isolated 
 ## Updates and releases
 
 - An in-app updater (check, download, verify, install) with a **stable** and an **experimental** channel; test builds
-  slot between stable releases by the version scheme. The server can trigger a check.
+  slot between stable releases by the version scheme. The server announces a new release to the phone itself, and the
+  app also checks once an hour.
 - Release tooling for stable, morning and experimental builds with a pinned signing certificate; third-party updaters
   are supported.
 
@@ -108,7 +145,8 @@ and cleared from the clipboard after ten minutes. Guests get their own isolated 
   two sides cannot drift unnoticed.
 - Behavior-critical rules (when the mic may be open, when pad voice may listen, which avatar state plays, desk-mode
   eligibility) are small pure functions with unit tests.
-- Around 1,860 JVM unit tests plus lint and screenshot suites, run under every theme (see [Rigor](rigor.md)).
+- About 2,060 test functions across phone, watch and shared code (counted 2026-12-24), plus lint, run under every
+  theme (see [Rigor](rigor.md)).
 - Debug builds expose scripted demo states (phase, jobs, progress, usage, chat), which is how every screenshot in
   this repository was produced on an emulator with demo data and no server.
 
@@ -119,5 +157,8 @@ and cleared from the clipboard after ten minutes. Guests get their own isolated 
 - [dense cut](../../media/reels/ecosystem-dense.mp4), chapter 3 at 1:35: dashboard, push-to-talk, conversation, schedule, usage limits, desk view, widget and light mode, each beside its counterpart; the camera at 6:35.
 - [first cut](../../media/reels/ecosystem-first-cut.mp4) at 1:08: also the secret paste panel and the VPN exit picker.
 - [conversation reel](../../media/reels/conversation-b-captions.mp4) ([stand-in voice cut](../../media/reels/conversation-a-voice.mp4)) at 0:40: the plan approval on the phone.
+
+Reminders, the redesigned settings and the real terminal are newer than the reels, and not filmed yet. In the reels the
+chat screen is still called Terminal.
 
 All reels and their chapters: [Reels](../reels.md).

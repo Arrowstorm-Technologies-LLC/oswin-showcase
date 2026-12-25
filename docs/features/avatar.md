@@ -49,12 +49,20 @@ rank shows as the cluster's density, brightness and trail length.
   a stand-in, and checked by pixel sampling against the palette. The phone's light look draws the same scene as ink
   on a paper pool, because additive light needs a dark ground.
 
+## A quieter presence on the desk (opt-in)
+
+The desk overlay can be swapped for a **spirit**: a translucent face with no text, panels or job list. Its eyes open when
+it listens and narrow when it thinks, and it turns gold when it needs an answer. Clicks pass straight through it, it can
+hide at rest, and it leaves the desk while the phone on its pad is the one listening. It uses almost no processor time
+at rest and under 2 percent of one core when active. It is drawn in a personal style, so its picture is on the
+[Theming](theming.md#grey-knights-a-second-personal-pack) page.
+
 ## Earlier generations
 
 Under the personal themes the same slot holds a 3D skull rendered with Filament from a glTF asset (its jaw and
 vents follow the voice; built and rigged headlessly with Blender scripts so builds are reproducible) and, later, a
-hologram glyph with per-rank glyph badges. Both are shown on the [Theming](theming.md) page; the state stream, seats,
-moons and rules they draw are the same.
+hologram glyph with per-rank glyph badges. The hologram is shown on the [Theming](theming.md) page, with the newest
+personal avatar, an armored helm. They all draw from the same state stream and job feed.
 
 ## On film
 

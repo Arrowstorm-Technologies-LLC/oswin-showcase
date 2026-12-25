@@ -16,6 +16,9 @@ parts are the dictation, translation and clipboard integration.
 - **Clipboard push.** The server can place text on the phone's clipboard through the keyboard (for example, a command
   to paste on another machine).
 
+- **Terminal keys.** In the phone's [terminal](phone.md#a-real-terminal), a row adds Ctrl, Esc, Tab, arrows, interrupt,
+  copy and paste.
+
 ## Privacy by design
 
 Typed text is never stored or logged. Dictation audio goes only to the owner's server and is not kept. Translation of

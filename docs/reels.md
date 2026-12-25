@@ -75,6 +75,7 @@ pack midway. They are mostly theme demos, so they live on the [Theming](features
 | [Approvals](features/approvals.md#on-film) | Dense cut 4:24 (root script review, real fingerprint prompt, secrets) and 0:08 (a root step waiting on all three screens); conversation 0:40 (plan approval by fingerprint); first cut 0:06 |
 | [Agents](features/agents.md#on-film) | Conversation 1:00 (a lead starts helpers mid-job); dense cut 5:03 (read-only desk looks, batches, audit) and 0:08 (a job and its helper on every board) |
 | [Voice](features/voice.md#on-film) | Conversation, all of it (spoken ask, read-back, spoken go-ahead, report on the wrist); dense cut 3:42 (wake word, call mode, away mode) |
+| [Reminders](features/reminders.md) | **No reel yet.** Newer than the footage |
 | [Phone](features/phone.md#on-film) | Dense cut 1:35 (the phone chapter) and 6:35 (camera); first cut 1:08; conversation 0:40 |
 | [Watch](features/watch.md#on-film) | Dense cut 2:56; first cut 2:03; conversation 1:40 |
 | [Keyboard](features/keyboard.md#on-film) | Dense cut 6:50 (dictation, then a translation to check) |
@@ -87,7 +88,9 @@ pack midway. They are mostly theme demos, so they live on the [Theming](features
 | [Rigor](features/rigor.md) | **No reel.** Tests, CI check runs and signed deploys have not been filmed |
 | [Architecture](architecture.md) | **No reel of its own**; dense chapter 1 and the conversation show the parts working together |
 
-**Not on film yet:** guests and QR onboarding, the game host, the field stick, the hobby compendium keeper, the
+**Not on film yet:** reminders, texts and replies, the walk reminder, talk records, the redesigned settings, the phone's
+real terminal, the desk spirit and the Grey Knights pack (all newer than the reels, which still show the chat screen
+under its old name, Terminal), guests and QR onboarding, the game host, the field stick, the hobby compendium keeper, the
 sleep pipeline and other body metrics (left out on purpose; the dense cut covers the watch face's step and
 heart-rate slots), screen sharing from the phone assistant, the 40k quiz, Codex lanes, world state, and the live
 voice demo (to be recorded with the real voice).

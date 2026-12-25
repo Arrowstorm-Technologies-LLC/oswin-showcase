@@ -17,8 +17,12 @@ meaningful action ends in a human, physical gesture on a device the human holds.
 4. **Fingerprint for the consequential.** Anything with real blast radius (a privileged script, a signed deploy, a
    secret, a new device) needs a signature from a hardware-backed key after a biometric, on the phone or the watch.
 
-Spoken go-aheads on the owner's own phone or watch can pass step 3 by a local voiceprint check with a fingerprint
-fallback (see [Voice](voice.md)); step 4 never accepts voice.
+Spoken go-aheads on the owner's own phone or watch can pass an ordinary step 3 by a local voiceprint check. Anything
+short of a strong match, and any high-risk step, goes straight to the fingerprint (see [Voice](voice.md)); step 4 never
+accepts voice.
+
+A text to another person is an ordinary change under these layers, and its go-ahead covers the person, the exact words
+and every send time (see [Reminders](reminders.md)).
 
 ## What gets signed
 
@@ -51,9 +55,11 @@ Fingerprint requests that are not part of a live exchange wait in one persistent
   pinned keys. The server only carries bytes.
 - **Replay protection.** An item is burned on first approval, persisted before the check so a crash cannot resurrect
   it; a deploy can only move a host forward.
+- **What you see is what you sign.** A held step shows its whole signed text before the fingerprint, and hidden
+  characters are shown as codes.
 - **Domain separation.** Batch signatures carry their own tag that no single-item verifier accepts.
-- **No approval without a fresh biometric.** Not from the app, not from a notification, not from a stale session, and
-  approval screens never appear on the lock screen.
+- **No approval without a fresh biometric.** Not from the app, not from a notification, not from a stale session. A held
+  step may be shown over the lock screen, but the fingerprint is still needed, and screenshots of it are blocked.
 - **A snapshot before every package run.** Privileged package operations take a filesystem snapshot first, so a bad
   upgrade can be rolled back.
 
@@ -62,6 +68,11 @@ owner is doing at that moment on that device.
 
 ## Around the chain
 
+- **Refusals do not teach a way around.** When a guard stops an agent, the log records a fixed reason and never the
+  command, and the agent is told not to try another route.
+- **The same guards for every provider.** Read-only helpers on a second provider's model are judged by the same rules as
+  Claude's.
+- **Silence is opt-in.** A job may switch OSWIN to away mode only if the plan the owner confirmed said so.
 - **Owner-merge list.** Changes to the approval machinery itself, the guard rails and the deploy path wait for the
   owner's merge, even though agents merge their own ordinary pull requests.
 - **Guest tenancy.** Guests reach OSWIN through a gateway into an engine that runs as its own system user, deny by

@@ -3,11 +3,11 @@
 Everything you see in this showcase is drawn in the **Neutral (Graphite)** theme: calm graphite surfaces, one blue
 accent, plain system type, and the "Field" avatar. That is a deliberate choice, and also the demonstration: OSWIN was
 built and is used day to day under a very different theme, and switching between them is a configuration change, not
-a rewrite. This page shows how that works, with the personal theme (**Necron**) shown as the alternate.
+a rewrite. This page shows how that works, with two personal themes (**Necron** and **Grey Knights**) as alternates.
 
-> The Necron theme is a personal, non-commercial skin inspired by a tabletop setting. Anything meant for other people
-> ships neutral. It stays here because it shows the theming system doing real work: two looks as far apart as a
-> product UI and a hologram tomb, driven by the same code.
+> The Necron and Grey Knights themes are personal, non-commercial skins inspired by a tabletop setting. Anything meant
+> for other people ships neutral. They stay here because they show the theming system doing real work: looks as far apart
+> as a product UI, a hologram tomb and an armored helm in a chapel window, driven by the same code.
 
 ![The theming pipeline](../../media/diagrams/theming-pipeline.png)
 
@@ -40,12 +40,13 @@ Android apps are built with one flag per theme, which selects shared color token
 A single vector file holding the rank table is **byte-identical in both repositories**, and tests on both sides
 fail if either drifts.
 
-## Three packs today
+## Four packs today
 
 | Pack | Status | Character |
 |---|---|---|
 | **Neutral (Graphite)** | the showcase default | graphite #0E1014, one accent #5B8CFF, system sans, the Field avatar, plain role names, a plain professional persona |
-| **Necron** | the owner's personal default | black-green and brass, a hologram "engram" glyph, faction-style rank glyphs, an in-character persona and voice effect |
+| **Necron** | personal | black-green and brass, a hologram "engram" glyph, faction-style rank glyphs, an in-character persona and voice effect |
+| **Grey Knights** | personal, the newest | steel, gold and pale blue, a 3D armored helm, engraved rank emblems, blackletter headings, its own persona, voice and sounds |
 | **Mechanicus** | the first theme, kept restorable | red and brass, a 3D servo-skull avatar; extracted as "pack one" so the pipeline could be proven against a theme that already existed |
 
 The extraction of the first theme was the pipeline's own regression test: re-theming from Mechanicus to Mechanicus
@@ -57,19 +58,22 @@ Agents have ranks (see [Agents](agents.md)). Early on, a rank's id *was* its dis
 was a wire-protocol change. The fix was a stable **role id** per rank, used on the wire, in the job ledger, in
 dispatch records, in config and in tests. Display names come only from the active pack.
 
-| Role id | Letter | Tier | Neutral | Necron | Mechanicus |
-|---|---|---|---|---|---|
-| `chore` | S | 0 | Runner | Scarab | Servitor |
-| `research` | L | 1 | Analyst | Spyder | Logis |
-| `fix` | E | 1 | Engineer | Tomb Crawler | Enginseer |
-| `deep_research` | X | 2 | Researcher | Pathfinder Wraith | Explorator |
-| `art` | A | 2 | Designer | Glyphwright | Artisan |
-| `data_parse` | K | 3 | Data Engineer | Lexmechanic | Lexmechanic |
-| `security` | M | 3 | Security | Lychguard | Tech Marine |
-| `offensive` | I | 3 | Red Team | Deathmark | Skiitari |
-| `build` | T | 4 | Staff Engineer | Cryptek | Transmechanic |
-| `heavy_build` | O | 5 | Principal | Monolith | Ordinatus |
-| `health` | B | lane | Health | Biomancer | Biologis |
+| Role id | Letter | Tier | Neutral | Necron | Mechanicus | Grey Knights |
+|---|---|---|---|---|---|---|
+| `chore` | S | 0 | Runner | Scarab | Servitor | Servo-cherub |
+| `research` | L | 1 | Analyst | Spyder | Logis | Acolyte |
+| `fix` | E | 1 | Engineer | Tomb Crawler | Enginseer | Techmarine |
+| `deep_research` | X | 2 | Researcher | Pathfinder Wraith | Explorator | Librarian |
+| `art` | A | 2 | Designer | Glyphwright | Artisan | Artificer |
+| `data_parse` | K | 3 | Data Engineer | Lexmechanic | Lexmechanic | Scribe |
+| `security` | M | 3 | Security | Lychguard | Tech Marine | Paladin |
+| `offensive` | I | 3 | Red Team | Deathmark | Skiitari | Purifier |
+| `build` | T | 4 | Staff Engineer | Cryptek | Transmechanic | Justicar |
+| `research_head` | R | 5 | Research Lead | (neutral name) | (neutral name) | Master Librarian |
+| `security_head` | C | 5 | Security Lead | (neutral name) | (neutral name) | Castellan |
+| `tech_head` | F | 5 | Engineering Lead | (neutral name) | (neutral name) | Forge Master |
+| `heavy_build` | O | 5 | Principal | Monolith | Ordinatus | Grand Master |
+| `health` | B | lane | Health | Biomancer | Biologis | Apothecary |
 
 Two details show the layer is real rather than cosmetic:
 
@@ -98,16 +102,17 @@ fill with the tier.
 
 ## Side by side: the same screens, two packs
 
-All captured from Android and Wear OS emulators on demo data, from the same commit, built once per theme. The desk
-overlay and the CLI are rendered headlessly from the server's own code.
+All captured from Android and Wear OS emulators on demo data. The desk overlay and the CLI are rendered headlessly from
+the server's own code. Both columns began as one commit built once per theme; the neutral dashboard, jobs and chat
+screens were taken again in late December 2026 from a newer build, where the conversation screen is called Chat.
 
-**Phone: dashboard, jobs and terminal**
+**Phone: dashboard, jobs and chat**
 
 | Neutral | Necron |
 |---|---|
 | ![](../../media/neutral/phone-dashboard.png) | ![](../../media/necron/phone-dashboard.png) |
 | ![](../../media/neutral/phone-dashboard-jobs.png) | ![](../../media/necron/phone-dashboard-jobs.png) |
-| ![](../../media/neutral/phone-terminal.png) | ![](../../media/necron/phone-terminal.png) |
+| ![](../../media/neutral/phone-chat.png) | ![](../../media/necron/phone-terminal.png) |
 
 **Phone: desk view and the home-screen widget**
 
@@ -152,6 +157,41 @@ The personal theme's hologram glyph, rendered in its states for the design docum
 ![Necron CLI](../../media/necron/cli-split.png)
 ![Necron CLI, dashboard view](../../media/necron/cli-dash.png)
 
+## Grey Knights: a second personal pack
+
+This is the fourth pack, personal and non-commercial like Necron. It also bends the rule at the top of this page: some
+screens are laid out differently here. The jobs become a list of engraved ranks, chat loses its box, and settings gain
+tiles. The navigation, safety rules, protocol and job states are still the system's own.
+
+| Dashboard | Jobs | Chat | Settings |
+|---|---|---|---|
+| ![](../../media/grey-knights/phone-dashboard.png) | ![](../../media/grey-knights/phone-dashboard-jobs.png) | ![](../../media/grey-knights/phone-chat.png) | ![](../../media/grey-knights/phone-settings.png) |
+
+**The desk view unfolds.** At rest it shows the three jobs that matter most, with one that waits for an answer first. A
+tap unfolds every running job. A job on the strongest model is lit from behind like a lamp. Only this pack has the
+unfolding list and the lamplight today.
+
+| Desk view | Unfolded |
+|---|---|
+| ![](../../media/grey-knights/phone-desk.png) | ![](../../media/grey-knights/phone-desk-list.png) |
+
+**On the watch**: the helm in its states, the home screen, the jobs tile, and a face that changes from day to night.
+
+![Grey Knights watch states: idle, listening, thinking, speaking](../../media/grey-knights/watch-states.png)
+
+| Home with jobs | Jobs tile | Face, day | Face, night |
+|---|---|---|---|
+| ![](../../media/grey-knights/watch-main-jobs.png) | ![](../../media/grey-knights/watch-tile-jobs.png) | ![](../../media/grey-knights/watch-face-day.png) | ![](../../media/grey-knights/watch-face-night.png) |
+
+*Emulator captures with made-up jobs and usage. Zero steps and the dashes are the emulator's empty placeholders, not
+readings.*
+
+**The desk spirit** (opt-in, see [Avatar](avatar.md)): a broken helm in cold fire, rendered from the overlay's own code.
+
+![The desk spirit: at rest, listening, thinking, speaking, needs an answer, no link](../../media/grey-knights/desk-spirit.png)
+
+Adding this pack left the neutral and Necron screenshot tests pixel-identical.
+
 ## Light mode, a neutral-only feature
 
 The neutral phone app follows the system's light or dark setting at run time, without a restart. Additive light needs
@@ -159,9 +199,9 @@ a dark ground, so in light mode the Field is drawn as ink on a paper pool rather
 overlay has the same light look (light, dark, or following the desktop). The watch, tiles, face, widget and alert
 dialogs stay dark in every theme by design.
 
-| Dashboard | Jobs | Terminal | Desk view |
+| Dashboard | Jobs | Chat | Desk view |
 |---|---|---|---|
-| ![](../../media/neutral/phone-dashboard-light.png) | ![](../../media/neutral/phone-dashboard-jobs-light.png) | ![](../../media/neutral/phone-terminal-light.png) | ![](../../media/neutral/phone-avatar-jobs-light.png) |
+| ![](../../media/neutral/phone-dashboard-light.png) | ![](../../media/neutral/phone-dashboard-jobs-light.png) | ![](../../media/neutral/phone-chat-light.png) | ![](../../media/neutral/phone-avatar-jobs-light.png) |
 
 ![Light states](../../media/neutral/phone-states-light.png)
 ![Desk overlay, light](../../media/neutral/desk-overlay-light.png)

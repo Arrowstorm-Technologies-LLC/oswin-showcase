@@ -23,16 +23,31 @@ named for their jobs (the personal theme names them differently; the role ids un
 | Security | 3 | security review |
 | Red Team | 3 | offensive security, authorized scope only |
 | Staff Engineer | 4 | heavy or delicate builds |
+| Research Lead, Security Lead, Engineering Lead | 5 | run a large job in their own branch and split it among lower ranks |
 | Principal | 5 | the heaviest work; the strongest model is enforced |
 | Health | lane | the sleep pipeline's own lane, outside the ladder |
 
+## Branches
+
+The ranks used to be a single ladder. They now form **three branches (research, security, technical), each under a
+lead**, so what an agent may start depends on its line of work as well as its height.
+
+- Only the front desk or a Principal can start a lead. Everyone else starts only lower ranks in their own branch, plus
+  the shared ones (Designer, Runner).
+- An Engineering Lead may also ask for a security review of what it built.
+- Among agents, only the Security Lead can start Red Team work, and only when the brief names an authorized scope. (The
+  weekly audit is the exception: its helpers are fixed in a sealed job spec the owner confirmed.)
+- A tree of agents is at most four levels deep, with at most eight running at once.
+
 ## Rules the dispatcher enforces
 
-- **Helper ceiling.** An agent may only spawn helpers ranked strictly below itself (one documented exception lets a
-  researcher call a data engineer). Nesting depth and the number of agents per job tree are capped; a refusal says why.
+- **Helper ceiling.** An agent may only start helpers ranked strictly below itself and inside its branch (the one
+  exception is a Principal starting a lead). Depth and tree size are capped; a refusal says why.
 - **Model routing.** Each rank maps to a model class, heavy ranks are pinned to the strongest model, and a routing
   audit flags any job that ran on the wrong one. **Turbo** runs the same rank on a stronger model when the owner asks,
   and the avatar marks it.
+- **Pinned versions, one retry.** The exact model versions are set in one place. If a security job stops on an API error
+  or refusal, it is retried once on the previous model version, under the same job.
 - **Isolation.** Agents never edit the live system. Every code change happens in its own git worktree on a branch,
   with tests run before merge and a pull request opened; agents merge their own ordinary PRs after tests, while the
   machinery's own guard rails wait for the owner (see [Approvals](approvals.md)).
@@ -60,6 +75,18 @@ named for their jobs (the personal theme names them differently; the role ids un
   anything secret, and they never write.
 - **Batch lanes**: public read-and-report jobs are queued for a scheduled cloud Claude routine, reached through an MCP
   task bridge with its own refusal gate, ledger and per-window usage. The phone and CLI show the batch queue.
+
+### The compute pool (built, off by default)
+
+OSWIN's own router can treat every configured provider as one pool: Claude, ChatGPT, any OpenAI-compatible service, or a
+model on the home server. The owner sets a weight per provider; the router also counts how much of each plan is left,
+and falls back when one fails.
+
+- **Hard rules come before weights.** Security work, secrets, health data and anything that writes are filtered first, so
+  no weight can send them to the wrong place.
+- **A direct request wins**, inside those same rules. A running job never changes provider midway.
+- **With it off, nothing changes**, and a test holds that. Providers beyond Claude and ChatGPT are read-only and stay
+  off until configured.
 
 ## Identity and traceability
 

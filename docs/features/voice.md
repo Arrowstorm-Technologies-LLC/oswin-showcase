@@ -23,6 +23,7 @@ mic -> voice-activity gate -> small always-on spotter -> larger speech model con
 - **Long requests are fine.** A request can run up to ten minutes. Long turns are transcribed in pieces while the
   speaker is still talking, so a ten-minute ramble costs well under a second after the last word. An optional local
   turn-taking model hears whether a pause sounds finished, so a thinking pause is not cut off.
+- **A cough is not an answer.** A cough, laugh or sneeze in the middle of a request does not end the turn.
 - **Active listening.** The avatar leans in while you talk. During long turns OSWIN gives a short spoken
   acknowledgement now and then, never inside a short request and never while the mic is gated.
 - **Conversation window.** After two quick exchanges it keeps listening without the wake word for a short time. Words
@@ -40,19 +41,24 @@ The speech stack runs on the server's GPU; the desk is a **thin audio terminal**
 overlay), so the phone and watch keep working with the desk switched off. Replies can be pinned to the desk, the
 phone or the watch, or follow whichever device spoke last, with a short grace period.
 
-**Pad voice (new).** When the desk is off or the owner is away, a phone resting on its wireless charging pad becomes
+**Pad voice.** When the desk is off or the owner is away, a phone resting on its wireless charging pad becomes
 the room's ear: the phone runs its own wake-word spotter in a 1.8 s RAM ring, cuts one clip after a wake (wake word
 included, ended at a pause), and sends only that clip. Nothing is sent without a wake, nothing while a reply plays, and
-the mic never opens while another capture is running. A setting lifts the pad requirement so the phone listens
-whenever the app is connected, still only while the server asks for it.
+the mic never opens while another capture is running. One setting widens where it listens: on the pad, on any charger,
+or anywhere while the app is connected, still only while the server asks for it. When the wake word is off, the phone
+says why.
 
-**Spoken go-aheads on phone and watch (new).** A yes said into the phone or watch, after the question was spoken on
-that same device within the last few minutes, can approve the step by voice:
+**Spoken go-aheads on phone and watch.** A yes said into the phone or watch, after the question was spoken on that same
+device within the last few minutes, can approve an ordinary step by voice. The clip is scored by a local
+speaker-verification model on that device's own channel:
 
-1. The clip is scored by a local speaker-verification model on that device's own channel. A strong match over enough
-   speech approves the step.
-2. A weak match is asked again once, a little longer.
-3. A second weak match falls back to the phone's fingerprint prompt.
+1. A strong match over enough speech approves the step.
+2. A very short yes is too brief to score well by itself. It passes only if the *request* a few minutes earlier, on the
+   same device, was a strong match, and the yes does not sound like someone else.
+3. Anything else goes straight to the phone's fingerprint prompt. So does a high-risk step, a locked phone, or a clip
+   identical to an earlier one, which could be a recording.
+
+An earlier version asked for a weak yes to be repeated; that step has been removed.
 
 A spoken "no" is taken at once. This deliberately covers only spoken go-aheads on the owner's own devices: privileged
 scripts, the approval queue, signed deploys, secrets, device enrollment and the desk are untouched and still need the
@@ -70,6 +76,10 @@ The rule behind this design: the fast voice may make the system feel alive, but 
 
 ## Voice quality work
 
+- **Speech comes first.** The voice shares a machine with background agents, builds and tests, and now has priority over
+  all of them for processor time. In a synthetic test with every core kept busy, the time to produce a sentence fell
+  from 465 to 306 ms on average and from 1,451 to 426 ms at worst, and late sentences went from 5 in 90 to none in 72.
+  On an idle machine the average is 182 ms.
 - **Paced delivery.** Breaths between sentences, beats at pauses, slower delivery for key lines, and short sentences of
   one thought read together so intonation carries. The first sentence is spoken alone so the voice starts as early as
   it can.

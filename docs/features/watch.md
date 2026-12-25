@@ -57,6 +57,14 @@ value older than its window shows a dash rather than a stale number.
 - **Spoken replies** on the watch speaker or Bluetooth headphones, and spoken go-aheads through the voice ladder (see
   [Voice](voice.md)).
 
+## Reminders on the wrist
+
+A [reminder](reminders.md) arrives on the watch as the phone's own notice, with Done and Snooze on it.
+
+![](../../media/neutral/watch-reminder-notice.png)
+
+*The phone app's notice posted on a Wear OS emulator, standing in for a paired phone.*
+
 ## Approvals and security
 
 - **Hold to approve**: a 1.2 s hold ring; releasing early does nothing. Hold-to-approve takes ordinary-risk steps

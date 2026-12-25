@@ -29,7 +29,7 @@ are checked by fixed rules before they are spoken. Real work goes to background 
 
 **4. Agents have ranks, and ranks are a safety and cost model.** Each rank maps to a model class and a risk class
 (from cheap single-pass analysts up to a heavy builder pinned to the strongest model). A helper may only be ranked
-strictly below its parent, nesting depth and count are capped, and routing is audited. This keeps cost predictable
+strictly below its parent and inside its own branch, nesting depth and count are capped, and routing is audited. This keeps cost predictable
 and keeps a delicate job from silently running on a weaker model. See [Agents](features/agents.md).
 
 **5. Approval is a cryptographic act, not a chat reply.** Reading is free; changing anything needs a go-ahead. For
@@ -57,8 +57,13 @@ check. See [Rigor](features/rigor.md).
 
 **10. The same state, drawn on every surface, in any theme.** One server-side state stream drives the desk overlay,
 the CLI, the phone and the watch. A shared token set and a rank table with stable role ids keep them consistent, and a
-re-theme is a data change, not a rewrite: this showcase is drawn in the neutral pack, and the personal pack is one
-switch away. See [Theming](features/theming.md).
+re-theme is a data change, not a rewrite: this showcase is drawn in the neutral pack, and the personal packs are
+one switch away. See [Theming](features/theming.md).
+
+**11. Private data stays on the device that owns it.** Phone numbers, contacts, message permissions and walk data live on
+the phone, and the phone enforces the rules about them. The server gets a name, an outcome or an on/off, not the data.
+Anything that comes from other people is treated as untrusted content, never as an instruction. See
+[Reminders](features/reminders.md).
 
 ## Where things run
 
