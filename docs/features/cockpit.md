@@ -1,6 +1,6 @@
 # Cockpit: the CLI and dashboard
 
-On the desk and on the server, OSWIN is also a command-line tool with about 75 verbs. Plain `oswin` opens a
+On the desk and on the server, OSWIN is also a command-line tool with about 80 verbs. Plain `oswin` opens a
 full-screen terminal dashboard; every other verb is a scriptable command that agents use as well as people.
 
 ![The dashboard, split view (fixture data)](../../media/neutral/cli-split.png)
@@ -30,6 +30,7 @@ times are 12-hour.
 | **Scheduling and cost** | schedule (list, add, remove, run, calendar), settings (guard marks; changes need approval), usage (per day, per kind, baselines and comparisons), limit override |
 | **Approvals and devices** | rootrun (submit, status, cancel, with a follow-on), secret (ask through the desk box or the phone panel), phone (enroll, keys, revoke, update, handover), watch, tenant and guest join keys, field stick |
 | **Desk, files and network** | clipboard (desk or phone), notify, send (share, app or peer-to-peer file routes), desk logs (allow-listed), exit (VPN city, country, server, on, off), health (disk, temperature, SMART, failed units) |
+| **Reminders and records** | remind (yourself, or an approved text to someone; list, stop, read answers), talks (list, read, restore, forget private talk records) |
 | **Knowledge and improvement** | fetch (the web ladder), world, subconscious, today (digest), history (full-text search), proposals, learn, audit, doctor, forge and mod install or rollback, batch, checks, codex |
 
 ## Design choices

@@ -1,13 +1,24 @@
 flowchart TB
-  T5["<b>Tier 5 · Principal</b><br/>heaviest builds; strongest model enforced"]
-  T4["<b>Tier 4 · Staff Engineer</b><br/>heavy or delicate builds"]
-  T3["<b>Tier 3 · Security · Red Team · Data Engineer</b><br/>reviews, authorized offensive scope, hard data work"]
-  T2["<b>Tier 2 · Researcher · Designer</b><br/>deep multi-agent research · art, 3D, renders"]
-  T1["<b>Tier 1 · Analyst · Engineer</b><br/>single-pass research · ordinary fixes"]
-  T0["<b>Tier 0 · Runner</b><br/>menial chores on the cheapest model"]
-  H["<b>Health lane</b><br/>its own data path, outside the ladder"]
-  T5 -->|"may spawn helpers strictly below"| T4 --> T3 --> T2 --> T1 --> T0
+  FD["<b>Front desk</b><br/>the conversation; may start any rank"]
+  T5["<b>Principal</b> · tier 5<br/>heaviest work; strongest model enforced"]
+  FD --> T5
+  T5 --> RH["<b>Research Lead</b> · tier 5"]
+  T5 --> SH["<b>Security Lead</b> · tier 5"]
+  T5 --> TH["<b>Engineering Lead</b> · tier 5"]
+  T5 --> D["<b>Designer</b> · tier 2<br/>art, 3D, renders"]
+  RH --> DR["<b>Researcher</b> · tier 2<br/>deep research"] --> AN["<b>Analyst</b> · tier 1<br/>single-pass research"]
+  SH --> SE["<b>Security</b> · tier 3<br/>defensive review"]
+  SH -->|"only with a written scope"| RT["<b>Red Team</b> · tier 3<br/>authorized testing"]
+  TH --> SF["<b>Staff Engineer</b> · tier 4<br/>heavy or delicate builds"] --> EN["<b>Engineer</b> · tier 1<br/>ordinary fixes"]
+  TH --> DE["<b>Data Engineer</b> · tier 3<br/>hard data work"]
+  TH -.->|"review of a build"| SE
+  RU["<b>Runner</b> · tier 0<br/>menial chores on the cheapest model;<br/>shared by every branch"]
+  AN --> RU
+  SE --> RU
+  EN --> RU
+  D --> RU
+  H["<b>Health lane</b><br/>its own data path, never a helper"]
   classDef top fill:#161F33,stroke:#5B8CFF,color:#E8EAED
   classDef lane fill:#111419,stroke:#8E96A3,color:#C9CED6,stroke-dasharray: 4 3
-  class T5 top
+  class T5,RH,SH,TH top
   class H lane

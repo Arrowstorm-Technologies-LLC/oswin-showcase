@@ -37,10 +37,29 @@ change, and mirrored one way to a calendar.
 - **Proposals.** Reviewer notes and suggested changes wait as proposals the owner approves or rejects; nothing is
   applied on its own.
 - **A weekly self-audit** runs Claude read-only on an evidence bundle (logs, metrics and configuration, no
-  transcripts) and files what it finds. A security review runs the same way.
+  transcripts) and files what it finds. A lead agent now runs it with ranked helpers. Stages that repair a finding and
+  check it again are built, and only observe until the owner turns them on. A security review runs the same way.
 - **History search**: one full-text index over the journal, handoff notes and memory.
 - **Handoff notes.** Every repository has a "current state" note plus a dated archive, kept up to date by every agent
   that changes something, so the next session starts from facts rather than from memory.
+
+## Talk records
+
+Not every good conversation is a task. When one worth keeping ends, OSWIN can write **a short private record per topic**:
+what was discussed and where it landed, in its own words, never a transcript. A later talk on the same subject revises
+the record instead of adding another.
+
+- **Personal is the default when unsure.** Personal records are kept apart from the rest, and the daily journal says
+  only that a personal talk took place.
+- **"Off the record" writes nothing.**
+- **You stay in charge.** The last ten versions of a record can be restored, and forgetting one also removes its
+  versions, its journal lines and its search entries. An encrypted backup may keep a copy until it expires.
+- **Only the front-desk conversation can read them.** Background agents, other model providers and callers are refused.
+  Passwords and keys are masked before anything is written.
+- **The honest limit:** this is enforced by OSWIN's own guards, not by the operating system, because it all runs under
+  one user account.
+
+The feature is on by default. This showcase describes how it works and never shows a record.
 
 ## Keeping the live system safe
 
@@ -53,8 +72,8 @@ change, and mirrored one way to a calendar.
 
 ## Parked on purpose
 
-A multi-provider router and a nightly reflection pass are designed but deliberately not running; the planned catalog
-of autonomous audit fixes is approved in principle and waits for its first reviewed dry run.
+The multi-provider router is built and [off by default](agents.md#the-compute-pool-built-off-by-default). A nightly
+reflection pass is designed but not running, and the weekly audit's own repairs wait for the owner to switch them on.
 
 ## On film
 
